@@ -1,0 +1,37 @@
+{
+  "models": {
+    "lgbm_depth8_leaves128": {
+      "val_smape": 45.40019611059309,
+      "val_mae": 630.4328020150392,
+      "best_iteration": 3800
+    },
+    "lgbm_depth10_leaves192": {
+      "val_smape": 44.116383666602744,
+      "val_mae": 610.2512204830977,
+      "best_iteration": 4200
+    },
+    "lgbm_depth12_leaves256": {
+      "val_smape": 43.52779401138546,
+      "val_mae": 603.691944613626,
+      "best_iteration": 4800
+    },
+    "lgbm_goss_depth10": {
+      "val_smape": 44.850699902309486,
+      "val_mae": 624.8263718089573,
+      "best_iteration": 3600
+    },
+    "lgbm_dart_depth9": {
+      "val_smape": 46.69105366743368,
+      "val_mae": 654.3857191797057,
+      "best_iteration": 4000
+    }
+  },
+  "best_model": {
+    "name": "lgbm_depth12_leaves256",
+    "metrics": {
+      "val_smape": 43.52779401138546,
+      "val_mae": 603.691944613626,
+      "best_iteration": 4800
+    }
+  }
+}

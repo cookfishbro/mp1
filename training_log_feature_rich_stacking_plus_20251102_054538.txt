@@ -1,0 +1,185 @@
+================================================================================================
+FEATURE-RICH STACKING PLUS PIPELINE
+================================================================================================
+Timestamp: 2025-11-02 05:45:38
+
+[1/11] Loading data ...
+   train shape: (495387, 2), test shape: (55043, 1)
+   price range: 0 - 14176231
+   Step time  : 0.5s
+
+[2/11] Assembling engineered features ...
+
+[FEATURE] Assembling engineered features for train ...
+   > Building character-level features...
+   > Parsing numeric patterns...
+   > Detecting measurement units...
+   > Building token/keyword structural features...
+   > Deriving category-based features...
+   > Capturing color, gender, age, season signals...
+   Features assembled: 201 columns
+   Time spent: 39.4s
+
+[FEATURE] Assembling engineered features for test ...
+   > Building character-level features...
+   > Parsing numeric patterns...
+   > Detecting measurement units...
+   > Building token/keyword structural features...
+   > Deriving category-based features...
+   > Capturing color, gender, age, season signals...
+   Features assembled: 201 columns
+   Time spent: 4.3s
+   feature dims -> train (495387, 201), test (55043, 201)
+
+[3/11] Cleaning & tokenising text ...
+
+[4/11] Building TF-IDF embeddings ...
+
+[5/11] Reducing TF-IDF via SVD ...
+
+[6/11] Standardising numeric features ...
+   dense shape: (495387, 568)
+   sparse shape: (495387, 42000)
+
+[7/11] Preparing stratified folds ...
+   Stratification bins: 28
+
+[9/11] Training level-one base models ...
+   > Base model lgbm_gbdt_depth11_leaves240
+      Fold 1 | SMAPE 42.617% | MAE 595.97 | RMSE 2772.15 | 11.1m
+      Fold 2 | SMAPE 42.523% | MAE 591.76 | RMSE 2822.93 | 11.2m
+      Fold 3 | SMAPE 42.528% | MAE 594.18 | RMSE 2705.98 | 11.2m
+      Fold 4 | SMAPE 42.519% | MAE 750.28 | RMSE 45683.22 | 11.2m
+      Fold 5 | SMAPE 42.743% | MAE 814.56 | RMSE 53447.76 | 11.1m
+      Fold 6 | SMAPE 42.406% | MAE 610.18 | RMSE 5309.31 | 11.1m
+      Fold 7 | SMAPE 42.373% | MAE 610.36 | RMSE 3583.86 | 11.3m
+      OOF SMAPE 42.530% | MAE 652.47 | RMSE 26746.48 | total 1.30h
+   > Base model lgbm_gbdt_depth8_leaves110
+      Fold 1 | SMAPE 44.719% | MAE 623.72 | RMSE 2822.36 | 5.0m
+      Fold 2 | SMAPE 44.800% | MAE 625.92 | RMSE 2896.96 | 4.9m
+      Fold 3 | SMAPE 44.781% | MAE 628.60 | RMSE 2828.66 | 5.0m
+      Fold 4 | SMAPE 44.736% | MAE 783.60 | RMSE 45689.58 | 4.9m
+      Fold 5 | SMAPE 44.914% | MAE 845.88 | RMSE 53455.58 | 4.9m
+      Fold 6 | SMAPE 44.775% | MAE 647.48 | RMSE 5398.10 | 5.0m
+      Fold 7 | SMAPE 44.527% | MAE 644.70 | RMSE 3722.03 | 4.9m
+      OOF SMAPE 44.750% | MAE 685.70 | RMSE 26759.19 | total 34.6m
+   > Base model lgbm_gbdt_depth13_leaves320
+      Fold 1 | SMAPE 42.079% | MAE 588.31 | RMSE 2755.51 | 14.9m
+      Fold 2 | SMAPE 41.942% | MAE 582.80 | RMSE 2773.93 | 14.9m
+      Fold 3 | SMAPE 42.070% | MAE 588.30 | RMSE 2687.58 | 14.9m
+      Fold 4 | SMAPE 42.164% | MAE 745.02 | RMSE 45682.59 | 14.9m
+      Fold 5 | SMAPE 42.252% | MAE 808.53 | RMSE 53445.43 | 14.8m
+      Fold 6 | SMAPE 42.036% | MAE 603.51 | RMSE 5279.00 | 14.8m
+      Fold 7 | SMAPE 41.944% | MAE 606.31 | RMSE 3642.25 | 14.8m
+      OOF SMAPE 42.070% | MAE 646.11 | RMSE 26744.68 | total 1.73h
+   > Base model lgbm_gbdt_depth7_leaves72_highreg
+      Fold 1 | SMAPE 46.137% | MAE 648.07 | RMSE 2913.89 | 3.2m
+      Fold 2 | SMAPE 46.210% | MAE 645.63 | RMSE 2961.80 | 3.2m
+      Fold 3 | SMAPE 46.194% | MAE 649.76 | RMSE 2948.14 | 3.2m
+      Fold 4 | SMAPE 46.121% | MAE 805.11 | RMSE 45693.30 | 3.2m
+      Fold 5 | SMAPE 46.331% | MAE 868.84 | RMSE 53462.51 | 3.2m
+      Fold 6 | SMAPE 46.175% | MAE 667.47 | RMSE 5480.38 | 3.2m
+      Fold 7 | SMAPE 45.959% | MAE 663.48 | RMSE 3722.91 | 3.2m
+      OOF SMAPE 46.161% | MAE 706.91 | RMSE 26768.73 | total 22.5m
+   > Base model lgbm_goss_depth11_leaves200
+      Fold 1 | SMAPE 43.812% | MAE 615.84 | RMSE 2830.10 | 5.8m
+      Fold 2 | SMAPE 43.700% | MAE 611.97 | RMSE 2858.60 | 5.7m
+      Fold 3 | SMAPE 43.700% | MAE 616.26 | RMSE 2812.78 | 5.7m
+      Fold 4 | SMAPE 43.642% | MAE 770.59 | RMSE 45686.83 | 5.7m
+      Fold 5 | SMAPE 43.844% | MAE 833.41 | RMSE 53454.27 | 5.7m
+      Fold 6 | SMAPE 43.661% | MAE 631.69 | RMSE 5416.82 | 5.7m
+      Fold 7 | SMAPE 43.551% | MAE 632.29 | RMSE 3735.92 | 5.7m
+      OOF SMAPE 43.701% | MAE 673.15 | RMSE 26758.25 | total 40.2m
+   > Base model lgbm_dart_depth10_leaves160
+      Fold 1 | SMAPE 47.103% | MAE 682.19 | RMSE 3077.71 | 24.4m
+      Fold 2 | SMAPE 47.255% | MAE 681.11 | RMSE 3101.60 | 24.2m
+      Fold 3 | SMAPE 47.303% | MAE 686.18 | RMSE 3118.72 | 24.2m
+      Fold 4 | SMAPE 47.197% | MAE 846.24 | RMSE 45704.92 | 24.2m
+      Fold 5 | SMAPE 47.441% | MAE 902.53 | RMSE 53472.34 | 24.3m
+      Fold 6 | SMAPE 47.232% | MAE 699.51 | RMSE 5438.24 | 24.3m
+      Fold 7 | SMAPE 47.098% | MAE 704.86 | RMSE 3943.62 | 24.3m
+      OOF SMAPE 47.233% | MAE 743.23 | RMSE 26785.30 | total 2.83h
+   > Base model lgbm_rf_depth9_leaves190
+      Fold 1 | SMAPE 66.337% | MAE 947.12 | RMSE 3827.75 | 1.4m
+      Fold 2 | SMAPE 66.638% | MAE 949.57 | RMSE 3831.63 | 1.2m
+      Fold 3 | SMAPE 66.468% | MAE 949.98 | RMSE 3873.52 | 1.5m
+      Fold 4 | SMAPE 66.277% | MAE 1114.14 | RMSE 45762.92 | 1.5m
+      Fold 5 | SMAPE 66.686% | MAE 1169.49 | RMSE 53526.43 | 1.4m
+      Fold 6 | SMAPE 66.645% | MAE 970.65 | RMSE 6042.22 | 1.5m
+      Fold 7 | SMAPE 66.400% | MAE 969.06 | RMSE 4598.16 | 1.5m
+      OOF SMAPE 66.493% | MAE 1010.00 | RMSE 26889.46 | total 9.8m
+   > Base model lgbm_gbdt_depth9_leaves180_seed2
+      Fold 1 | SMAPE 43.087% | MAE 601.48 | RMSE 2780.80 | 8.0m
+      Fold 2 | SMAPE 42.973% | MAE 598.83 | RMSE 2858.39 | 8.1m
+      Fold 3 | SMAPE 43.012% | MAE 605.32 | RMSE 2762.75 | 8.1m
+      Fold 4 | SMAPE 43.038% | MAE 759.13 | RMSE 45685.66 | 8.1m
+      Fold 5 | SMAPE 43.164% | MAE 822.26 | RMSE 53450.76 | 8.1m
+      Fold 6 | SMAPE 42.958% | MAE 621.92 | RMSE 5345.24 | 8.1m
+      Fold 7 | SMAPE 42.853% | MAE 620.98 | RMSE 3620.94 | 8.1m
+      OOF SMAPE 43.012% | MAE 661.42 | RMSE 26751.16 | total 56.6m
+   > Base model ridge_alpha2_sparse
+      Fold 1 | SMAPE 45.959% | MAE 670.41 | RMSE 3076.52 | 2.5s
+      Fold 2 | SMAPE 46.096% | MAE 668.91 | RMSE 3041.25 | 2.5s
+      Fold 3 | SMAPE 45.935% | MAE 673.04 | RMSE 3144.70 | 2.5s
+      Fold 4 | SMAPE 46.075% | MAE 833.85 | RMSE 45702.03 | 2.6s
+      Fold 5 | SMAPE 46.105% | MAE 893.30 | RMSE 53476.45 | 2.5s
+      Fold 6 | SMAPE 46.075% | MAE 688.26 | RMSE 5586.49 | 2.5s
+      Fold 7 | SMAPE 45.798% | MAE 683.85 | RMSE 3911.39 | 2.5s
+      OOF SMAPE 46.006% | MAE 730.23 | RMSE 26788.88 | total 17.8s
+   > Base model ridge_alpha5_sparse
+      Fold 1 | SMAPE 46.670% | MAE 685.42 | RMSE 3139.24 | 1.9s
+      Fold 2 | SMAPE 46.816% | MAE 681.19 | RMSE 3092.08 | 1.8s
+      Fold 3 | SMAPE 46.638% | MAE 686.94 | RMSE 3196.59 | 1.8s
+      Fold 4 | SMAPE 46.842% | MAE 848.75 | RMSE 45707.19 | 1.8s
+      Fold 5 | SMAPE 46.821% | MAE 906.43 | RMSE 53480.44 | 1.8s
+      Fold 6 | SMAPE 46.789% | MAE 698.63 | RMSE 5609.69 | 1.8s
+      Fold 7 | SMAPE 46.490% | MAE 698.01 | RMSE 3960.98 | 1.8s
+      OOF SMAPE 46.724% | MAE 743.62 | RMSE 26795.75 | total 12.8s
+   > Base model ridge_alpha9_sparse
+      Fold 1 | SMAPE 47.615% | MAE 704.81 | RMSE 3226.22 | 1.5s
+      Fold 2 | SMAPE 47.764% | MAE 700.66 | RMSE 3181.31 | 1.6s
+      Fold 3 | SMAPE 47.577% | MAE 704.60 | RMSE 3266.48 | 1.7s
+      Fold 4 | SMAPE 47.806% | MAE 868.99 | RMSE 45713.53 | 1.5s
+      Fold 5 | SMAPE 47.768% | MAE 925.20 | RMSE 53485.46 | 1.5s
+      Fold 6 | SMAPE 47.730% | MAE 716.59 | RMSE 5656.07 | 1.5s
+      Fold 7 | SMAPE 47.429% | MAE 718.35 | RMSE 4037.41 | 1.5s
+      OOF SMAPE 47.670% | MAE 762.74 | RMSE 26805.92 | total 10.9s
+
+[10/11] Training meta learners ...
+   > Meta LGB fold 1/7
+      SMAPE 38.870% | MAE 927.05 | RMSE 70199.23 | 6.5s
+   > Meta LGB fold 2/7
+      SMAPE 38.661% | MAE 559.91 | RMSE 3132.48 | 5.3s
+   > Meta LGB fold 3/7
+      SMAPE 38.800% | MAE 549.52 | RMSE 2579.10 | 5.6s
+   > Meta LGB fold 4/7
+      SMAPE 38.885% | MAE 564.55 | RMSE 2836.34 | 6.0s
+   > Meta LGB fold 5/7
+      SMAPE 38.871% | MAE 571.35 | RMSE 5764.36 | 6.0s
+   > Meta LGB fold 6/7
+      SMAPE 38.959% | MAE 551.74 | RMSE 2759.13 | 6.1s
+   > Meta LGB fold 7/7
+      SMAPE 38.850% | MAE 540.90 | RMSE 2459.48 | 5.7s
+   > Training Ridge meta ...
+      Ridge meta OOF SMAPE 75.597% | MAE 15975001.98 | RMSE 6181768357.50
+   Saved stacking level-one OOF -> stacking_plus_level1_oof_20251102_054538.csv
+   Saved stacking level-one test -> stacking_plus_level1_test_20251102_054538.csv
+
+[11/11] Generating outputs ...
+   Submission written -> submission_feature_rich_stacking_plus.csv
+   Category summary written -> category_summary_stacking_plus.csv
+   feature_sample_stacking_plus.csv written
+   training_results_feature_rich_stacking_plus.json written
+
+================================================================================================
+PIPELINE COMPLETE
+Total runtime: 8.66h
+Outputs:
+  - submission_feature_rich_stacking_plus.csv
+  - training_results_feature_rich_stacking_plus.json
+  - category_summary_stacking_plus.csv
+  - feature_sample_stacking_plus.csv
+  - stacking_plus_level1_oof_*.csv
+  - stacking_plus_level1_test_*.csv
+  - training_log_feature_rich_stacking_plus_*.txt
+================================================================================================

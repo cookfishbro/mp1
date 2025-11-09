@@ -1,0 +1,167 @@
+==============================================================================================
+FEATURE-RICH STACKING PRICE PREDICTION
+==============================================================================================
+Timestamp: 2025-11-02 00:13:32
+
+[1/10] Loading data ...
+   train shape: (495387, 2), test shape: (55043, 1)
+   price range: 0 - 14176231
+   Step time  : 0.7s
+
+[2/10] Assembling engineered features ...
+
+[FEATURE] Assembling engineered features for train ...
+   > Building character-level features...
+   > Parsing numeric patterns...
+   > Detecting measurement units...
+   > Building token/keyword structural features...
+   > Deriving category-based features...
+   > Capturing color, gender, age, season signals...
+   Features assembled: 201 columns
+   Time spent: 55.6s
+
+[FEATURE] Assembling engineered features for test ...
+   > Building character-level features...
+   > Parsing numeric patterns...
+   > Detecting measurement units...
+   > Building token/keyword structural features...
+   > Deriving category-based features...
+   > Capturing color, gender, age, season signals...
+   Features assembled: 201 columns
+   Time spent: 6.8s
+   feature dims -> train (495387, 201), test (55043, 201)
+
+[3/10] Cleaning and tokenising text ...
+
+[4/10] Building TF-IDF embeddings ...
+
+[5/10] Reducing TF-IDF via SVD ...
+
+[6/10] Preparing dense matrices ...
+   dense shape: (495387, 498)
+   sparse shape: (495387, 36000)
+
+[7/10] Preparing stratified folds ...
+   Using 24 quantile bins for stratification
+   Step time  : 0.0s
+
+[8/10] Training level-one base models (stacking stage 1) ...
+   > Training base model: lgbm_depth10_leaves192
+      - Fold 1/5
+         SMAPE 43.705% | MAE 624.58 | RMSE 3459.57 | time 5.7m
+      - Fold 2/5
+         SMAPE 43.686% | MAE 628.32 | RMSE 4928.34 | time 5.8m
+      - Fold 3/5
+         SMAPE 43.717% | MAE 733.00 | RMSE 38655.20 | time 5.8m
+      - Fold 4/5
+         SMAPE 43.665% | MAE 607.40 | RMSE 2791.13 | time 5.8m
+      - Fold 5/5
+         SMAPE 43.883% | MAE 757.49 | RMSE 45189.66 | time 5.8m
+      > OOF SMAPE 43.731% | MAE 670.16 | RMSE 26759.53 | total 28.9m
+   > Training base model: lgbm_depth12_leaves256
+      - Fold 1/5
+         SMAPE 43.466% | MAE 622.53 | RMSE 3507.92 | time 8.7m
+      - Fold 2/5
+         SMAPE 43.363% | MAE 631.33 | RMSE 6115.14 | time 8.7m
+      - Fold 3/5
+         SMAPE 43.411% | MAE 726.65 | RMSE 38653.34 | time 8.7m
+      - Fold 4/5
+         SMAPE 43.344% | MAE 601.76 | RMSE 2778.49 | time 8.7m
+      - Fold 5/5
+         SMAPE 43.622% | MAE 751.91 | RMSE 45188.00 | time 8.7m
+      > OOF SMAPE 43.441% | MAE 666.83 | RMSE 26808.37 | total 43.6m
+   > Training base model: lgbm_depth6_leaves64_regularized
+      - Fold 1/5
+         SMAPE 47.137% | MAE 680.25 | RMSE 3646.29 | time 2.5m
+      - Fold 2/5
+         SMAPE 47.123% | MAE 679.14 | RMSE 4896.40 | time 2.5m
+      - Fold 3/5
+         SMAPE 47.033% | MAE 782.80 | RMSE 38667.70 | time 2.5m
+      - Fold 4/5
+         SMAPE 47.036% | MAE 662.00 | RMSE 2968.45 | time 2.5m
+      - Fold 5/5
+         SMAPE 47.343% | MAE 811.41 | RMSE 45201.30 | time 2.5m
+      > OOF SMAPE 47.134% | MAE 723.12 | RMSE 26774.68 | total 12.6m
+   > Training base model: lgbm_goss_depth10
+      - Fold 1/5
+         SMAPE 45.284% | MAE 653.38 | RMSE 3625.79 | time 3.5m
+      - Fold 2/5
+         SMAPE 45.318% | MAE 659.43 | RMSE 5238.19 | time 3.6m
+      - Fold 3/5
+         SMAPE 45.309% | MAE 760.44 | RMSE 38663.99 | time 3.6m
+      - Fold 4/5
+         SMAPE 45.256% | MAE 634.27 | RMSE 2883.09 | time 3.6m
+      - Fold 5/5
+         SMAPE 45.453% | MAE 782.65 | RMSE 45194.84 | time 3.6m
+      > OOF SMAPE 45.324% | MAE 698.03 | RMSE 26781.94 | total 17.9m
+   > Training base model: lgbm_dart_depth9
+      - Fold 1/5
+         SMAPE 47.612% | MAE 694.35 | RMSE 3749.76 | time 13.3m
+      - Fold 2/5
+         SMAPE 47.542% | MAE 692.10 | RMSE 4889.79 | time 13.2m
+      - Fold 3/5
+         SMAPE 47.489% | MAE 803.56 | RMSE 38676.57 | time 13.3m
+      - Fold 4/5
+         SMAPE 47.498% | MAE 677.56 | RMSE 3054.13 | time 13.2m
+      - Fold 5/5
+         SMAPE 47.833% | MAE 823.09 | RMSE 45205.64 | time 13.2m
+      > OOF SMAPE 47.595% | MAE 738.13 | RMSE 26783.25 | total 1.10h
+   > Training base model: ridge_alpha3_sparse
+      - Fold 1/5
+         SMAPE 46.991% | MAE 703.68 | RMSE 3869.11 | time 2.0s
+      - Fold 2/5
+         SMAPE 47.151% | MAE 702.59 | RMSE 4986.03 | time 1.9s
+      - Fold 3/5
+         SMAPE 47.051% | MAE 808.46 | RMSE 38680.37 | time 1.9s
+      - Fold 4/5
+         SMAPE 46.991% | MAE 682.86 | RMSE 3121.05 | time 1.9s
+      - Fold 5/5
+         SMAPE 47.106% | MAE 832.14 | RMSE 45210.76 | time 1.9s
+      > OOF SMAPE 47.058% | MAE 745.95 | RMSE 26794.55 | total 9.6s
+   > Training base model: ridge_alpha7_sparse
+      - Fold 1/5
+         SMAPE 47.873% | MAE 721.83 | RMSE 3930.05 | time 1.5s
+      - Fold 2/5
+         SMAPE 48.063% | MAE 721.10 | RMSE 5051.61 | time 1.4s
+      - Fold 3/5
+         SMAPE 47.926% | MAE 825.70 | RMSE 38686.56 | time 1.4s
+      - Fold 4/5
+         SMAPE 47.844% | MAE 699.44 | RMSE 3196.99 | time 1.5s
+      - Fold 5/5
+         SMAPE 47.991% | MAE 851.17 | RMSE 45217.34 | time 1.5s
+      > OOF SMAPE 47.939% | MAE 763.85 | RMSE 26804.59 | total 7.3s
+
+[9/10] Training meta learner (stacking stage 2) ...
+   > Meta fold 1/5
+      SMAPE 40.460% | MAE 694.14 | RMSE 38663.08 | time 5.2s
+   > Meta fold 2/5
+      SMAPE 40.362% | MAE 591.97 | RMSE 5054.33 | time 4.7s
+   > Meta fold 3/5
+      SMAPE 40.320% | MAE 580.95 | RMSE 2754.28 | time 4.1s
+   > Meta fold 4/5
+      SMAPE 40.374% | MAE 575.10 | RMSE 2929.87 | time 4.5s
+   > Meta fold 5/5
+      SMAPE 40.415% | MAE 725.30 | RMSE 45168.65 | time 4.4s
+   > Meta OOF SMAPE 40.386% | MAE 633.49 | RMSE 26746.06
+   Saved level-one OOF predictions -> stacking_level1_oof_20251102_001332.csv
+   Saved level-one test predictions -> stacking_level1_test_20251102_001332.csv
+
+[10/10] Generating outputs ...
+   Submission written -> submission_feature_rich_stacking.csv
+   Category summary written -> category_summary_stacking.csv
+   feature_sample_stacking.csv written
+   training_results_feature_rich_stacking.json written
+   Step time  : 0.2s
+
+==============================================================================================
+PIPELINE COMPLETE
+Total runtime: 2.89h
+Outputs:
+  - submission_feature_rich_stacking.csv
+  - training_results_feature_rich_stacking.json
+  - category_summary_stacking.csv
+  - feature_sample_stacking.csv
+  - stacking_level1_oof_*.csv
+  - stacking_level1_test_*.csv
+  - training_log_feature_rich_stacking_*.txt
+==============================================================================================
